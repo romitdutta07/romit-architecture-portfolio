@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261024" />
+    <link rel="stylesheet" href="style.css?v=20261129" />
   </head>
   <body>
     <div class="page-shell">
@@ -194,7 +194,16 @@
             <h2>Structures I admire for geometry, memory, and cultural meaning.</h2>
           </div>
 
-          <div class="gallery-grid wonders-grid">
+          <div class="wonders-carousel">
+            <div class="wonder-carousel-controls">
+              <button type="button" class="wonder-carousel-button" data-direction="-1" aria-label="Show previous architectural wonders" disabled>
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <button type="button" class="wonder-carousel-button" data-direction="1" aria-label="Show next architectural wonders">
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+            <div class="gallery-grid wonders-grid" id="wondersTrack" tabindex="0" aria-label="Architectural wonders image carousel">
             <article class="wonder-card">
               <div class="wonder-media">
                 <img src="https://www.storylines.com/hs-fs/hubfs/Blogs/Architecture/shutterstock_2028526535-1.jpg?width=800&height=405&name=shutterstock_2028526535-1.jpg" alt="Great Pyramid of Giza in Cairo, Egypt" />
@@ -298,6 +307,7 @@
                 <span>Sail-like shells and waterfront silhouette in motion.</span>
               </div>
             </article>
+            </div>
           </div>
         </section>
 
@@ -377,7 +387,7 @@
           <h2>Let’s design spaces with meaning.</h2>
         </div>
         <div class="contact-box">
-          <a href="mailto:romitdutta07@gmail.com">hello@romitdutta.design</a>
+          <a href="mailto:romit.dutta07@gmail.com">romit.dutta07@gmail.com</a>
           <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://www.behance.net" target="_blank" rel="noreferrer">Behance</a>
         </div>
@@ -386,6 +396,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="script.js?v=20261024"></script>
+    <script src="script.js?v=20261129"></script>
   </body>
 </html>

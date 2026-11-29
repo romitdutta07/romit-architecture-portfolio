@@ -392,8 +392,33 @@ function bindMobileNavigation() {
   });
 }
 
+function initializeWonderCarousel() {
+  const track = document.getElementById('wondersTrack');
+  if (!track) return;
+
+  const buttons = document.querySelectorAll('.wonder-carousel-button');
+  const updateButtons = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    buttons.forEach((button) => {
+      const direction = Number(button.dataset.direction);
+      button.disabled = direction < 0 ? track.scrollLeft <= 4 : track.scrollLeft >= maxScroll - 4;
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      track.scrollBy({ left: Number(button.dataset.direction) * track.clientWidth, behavior: 'smooth' });
+    });
+  });
+
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
   await initializePortfolio();
   bindAdminEvents();
   bindMobileNavigation();
+  initializeWonderCarousel();
 });
