@@ -397,6 +397,7 @@ function initializeWonderCarousel() {
   if (!track) return;
 
   const buttons = document.querySelectorAll('.wonder-carousel-button');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const updateButtons = () => {
     const maxScroll = track.scrollWidth - track.clientWidth;
     buttons.forEach((button) => {
@@ -410,6 +411,23 @@ function initializeWonderCarousel() {
       track.scrollBy({ left: Number(button.dataset.direction) * track.clientWidth, behavior: 'smooth' });
     });
   });
+
+  const advanceAutomatically = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft >= maxScroll - 4) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const cards = track.querySelectorAll('.wonder-card');
+    const cardStep = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    track.scrollBy({ left: Math.min(cardStep, maxScroll - track.scrollLeft), behavior: 'smooth' });
+  };
+
+  window.setInterval(() => {
+    if (document.hidden || reducedMotion.matches || track.matches(':hover') || track.contains(document.activeElement)) return;
+    advanceAutomatically();
+  }, 4500);
 
   track.addEventListener('scroll', updateButtons, { passive: true });
   window.addEventListener('resize', updateButtons);
