@@ -392,6 +392,23 @@ function bindMobileNavigation() {
   });
 }
 
+function bindThemeToggle() {
+  const themeToggle = document.getElementById('themeToggle');
+  if (!themeToggle) return;
+
+  themeToggle.checked = document.documentElement.dataset.theme === 'dark';
+  themeToggle.addEventListener('change', () => {
+    const nextTheme = themeToggle.checked ? 'dark' : 'light';
+    document.documentElement.dataset.theme = nextTheme;
+
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme);
+    } catch (error) {
+      console.warn('Theme preference could not be saved.', error);
+    }
+  });
+}
+
 function initializeWonderCarousel() {
   const track = document.getElementById('wondersTrack');
   if (!track) return;
@@ -435,8 +452,9 @@ function initializeWonderCarousel() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+  bindThemeToggle();
+  bindMobileNavigation();
   await initializePortfolio();
   bindAdminEvents();
-  bindMobileNavigation();
   initializeWonderCarousel();
 });

@@ -13,6 +13,19 @@
   --shadow: 0 28px 80px rgba(25, 28, 34, 0.10);
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11161a;
+  --bg-deep: #191f24;
+  --panel: rgba(31, 38, 44, 0.88);
+  --panel-strong: rgba(37, 45, 52, 0.96);
+  --ink: #f0eee9;
+  --muted: #b7c0c8;
+  --gold-deep: #e2bc78;
+  --line: rgba(238, 233, 223, 0.12);
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -24,6 +37,12 @@ body {
     radial-gradient(circle at top left, rgba(214, 170, 100, 0.22), transparent 22%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
   color: var(--ink);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at top left, rgba(214, 170, 100, 0.09), transparent 22%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -134,6 +153,66 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8f2ea;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f8f2ea;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:checked + .theme-switch {
+  border-color: var(--gold);
+  background: var(--gold-deep);
+}
+
+.theme-toggle:checked + .theme-switch::after {
+  transform: translateX(18px);
+  background: #171b1e;
+}
+
+.theme-toggle:focus-visible + .theme-switch {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 .nav a:hover,
@@ -868,6 +947,80 @@ h1, h2, h3 {
 
 .footer .eyebrow, .footer h2, .contact-box a { color: #f8fafc; }
 
+html[data-theme="dark"] .hero-quote-panel {
+  background: rgba(37, 45, 52, 0.9);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .hero-meta span,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .wonder-card,
+html[data-theme="dark"] .wonder-carousel-button {
+  background: var(--panel-strong);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .expertise-box {
+  background: linear-gradient(180deg, #252d33, #20272d);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .chip {
+  background: rgba(240, 238, 233, 0.06);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .text-link {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .process-card,
+html[data-theme="dark"] .award-item {
+  background: linear-gradient(180deg, #252d33, #20272d);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .award-item p {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .wonder-carousel-button:hover:not(:disabled) {
+  background: var(--gold);
+  color: #181818;
+}
+
+html[data-theme="dark"] .disclaimer {
+  background: linear-gradient(135deg, #332c22, #29251f);
+  border-color: rgba(226, 188, 120, 0.35);
+}
+
+html[data-theme="dark"] .disclaimer p {
+  color: #f1d8ad;
+}
+
+html[data-theme="dark"] .admin-modal-card,
+html[data-theme="dark"] .admin-panel {
+  background: #20272d;
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .close-button,
+html[data-theme="dark"] .admin-form input,
+html[data-theme="dark"] .admin-form textarea {
+  background: #171d22;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .project-list-item {
+  background: rgba(240, 238, 233, 0.05);
+  border-color: var(--line);
+}
+
 .contact-box {
   display: flex;
   flex-wrap: wrap;
@@ -984,6 +1137,7 @@ h1, h2, h3 {
   }
 
   .nav a,
+  .nav .theme-control,
   .nav .admin-toggle {
     width: 100%;
     text-align: center;

@@ -11,7 +11,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261130" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        console.warn('Theme preference could not be loaded.', error);
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=20261130-theme" />
   </head>
   <body>
     <div class="page-shell">
@@ -38,6 +47,11 @@
           <a href="#projects">Projects</a>
           <a href="#process">Process</a>
           <a href="#contact">Contact</a>
+          <label class="theme-control">
+            <span>Dark theme</span>
+            <input id="themeToggle" class="theme-toggle" type="checkbox" role="switch" />
+            <span class="theme-switch" aria-hidden="true"></span>
+          </label>
           <button id="adminToggle" class="admin-toggle" type="button">Admin</button>
         </nav>
       </header>
@@ -397,6 +411,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="script.js?v=20261130"></script>
+    <script src="script.js?v=20261130-theme"></script>
   </body>
 </html>
