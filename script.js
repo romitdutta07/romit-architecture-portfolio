@@ -356,6 +356,139 @@ async function initializePortfolio() {
   await refreshProjects();
 }
 
+function bindPortfolioSearch() {
+  const form = document.getElementById('siteSearch');
+  const input = document.getElementById('siteSearchInput');
+  const results = document.getElementById('siteSearchResults');
+  if (!form || !input || !results) return;
+
+  const readText = (element) => element ? (element.innerText || element.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  const closeResults = () => {
+    results.hidden = true;
+    results.replaceChildren();
+    input.setAttribute('aria-expanded', 'false');
+  };
+
+  const search = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    const terms = query.split(/\s+/).filter(Boolean);
+    results.replaceChildren();
+
+    if (!terms.length) {
+      closeResults();
+      return;
+    }
+
+    const candidates = Array.from(document.querySelectorAll('main section, .project-card, .wonder-card, footer#contact'));
+    const matches = candidates.filter((candidate) => {
+      const text = readText(candidate).toLocaleLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+    const matchingCards = matches.filter((candidate) => candidate.matches('.project-card, .wonder-card'));
+    const filteredMatches = matches
+      .filter((candidate) => !candidate.matches('section, footer#contact') || !matchingCards.some((card) => candidate.contains(card)))
+      .slice(0, 8);
+
+    if (!filteredMatches.length) {
+      const emptyState = document.createElement('p');
+      emptyState.className = 'search-empty';
+      emptyState.setAttribute('role', 'status');
+      emptyState.textContent = 'No matching portfolio content found.';
+      results.appendChild(emptyState);
+      results.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    filteredMatches.forEach((target) => {
+      const heading = target.matches('.project-card, .wonder-card')
+        ? target.querySelector('h3')
+        : target.querySelector('h1, h2, h3');
+      const title = readText(heading) || 'Portfolio';
+      const textBlocks = Array.from(target.querySelectorAll('h1, h2, h3, p, span, a'));
+      const snippetBlock = textBlocks.find((block) => {
+        const text = readText(block).toLocaleLowerCase();
+        return terms.every((term) => text.includes(term));
+      }) || textBlocks.find((block) => {
+        const text = readText(block).toLocaleLowerCase();
+        return terms.some((term) => text.includes(term));
+      });
+      const snippet = readText(snippetBlock || target);
+      const button = document.createElement('button');
+      const titleElement = document.createElement('strong');
+      const snippetElement = document.createElement('span');
+
+      button.type = 'button';
+      button.className = 'search-result';
+      button.setAttribute('role', 'option');
+      button.setAttribute('aria-selected', 'false');
+      titleElement.textContent = title;
+      snippetElement.textContent = snippet.length > 140 ? `${snippet.slice(0, 137)}...` : snippet;
+      button.append(titleElement, snippetElement);
+      button.addEventListener('click', () => {
+        closeResults();
+        const navToggle = document.getElementById('navToggle');
+        if (window.innerWidth <= 720 && navToggle?.getAttribute('aria-expanded') === 'true') {
+          navToggle.click();
+        }
+
+        target.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'center'
+        });
+        target.classList.add('search-target-highlight');
+        window.setTimeout(() => target.classList.remove('search-target-highlight'), 1800);
+      });
+      results.appendChild(button);
+    });
+
+    results.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  };
+
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeResults();
+    } else if (event.key === 'ArrowDown' && !results.hidden) {
+      const firstResult = results.querySelector('.search-result');
+      if (firstResult) {
+        event.preventDefault();
+        firstResult.focus();
+      }
+    }
+  });
+
+  results.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeResults();
+      input.focus();
+      return;
+    }
+
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+
+    const options = Array.from(results.querySelectorAll('.search-result'));
+    const currentIndex = options.indexOf(document.activeElement);
+    const nextIndex = currentIndex + (event.key === 'ArrowDown' ? 1 : -1);
+    event.preventDefault();
+
+    if (nextIndex < 0) input.focus();
+    else if (options[nextIndex]) options[nextIndex].focus();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const firstResult = results.querySelector('.search-result');
+    if (firstResult) firstResult.click();
+    else search();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!form.contains(event.target)) closeResults();
+  });
+}
+
 function bindMobileNavigation() {
   const navToggle = document.getElementById('navToggle');
   const nav = document.getElementById('siteNav');
@@ -453,6 +586,7 @@ function initializeWonderCarousel() {
 
 window.addEventListener('DOMContentLoaded', async () => {
   bindThemeToggle();
+  bindPortfolioSearch();
   bindMobileNavigation();
   await initializePortfolio();
   bindAdminEvents();
