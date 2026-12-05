@@ -428,7 +428,7 @@ function bindPortfolioSearch() {
       button.addEventListener('click', () => {
         closeResults();
         const navToggle = document.getElementById('navToggle');
-        if (window.innerWidth <= 720 && navToggle?.getAttribute('aria-expanded') === 'true') {
+        if (window.innerWidth <= 980 && navToggle?.getAttribute('aria-expanded') === 'true') {
           navToggle.click();
         }
 
@@ -519,7 +519,7 @@ function bindMobileNavigation() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 980) {
       closeMenu();
     }
   });
